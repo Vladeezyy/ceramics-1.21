@@ -29,7 +29,7 @@ from Minecraft 1.20.1 (Forge) to **NeoForge and Fabric 26.4** (other versions: o
 
 | Version | Minecraft | NeoForge | Fabric | Java |
 | --- | --- | --- | --- | --- |
-| 1.8.0.2+26.4.1 | 26.4, 26.4.1 | 26.4.0.34-beta or newer | Loader 0.20.1 or newer + Fabric API 0.170.1+26.4.1 or newer | 25 |
+| 1.8.0.2+26.4.1 | 26.4, 26.4.1 | 26.4.0.34-beta or newer | Loader 0.20.1 or newer + Fabric API 0.169.4+26.4 or newer | 25 |
 | 1.8.0.2+26.3 | 26.3 | 26.3.0.83 or newer | Loader 0.19.5 or newer + Fabric API 0.163.0+26.3 or newer | 25 |
 | 1.8.0.2+26.2 | 26.2 | 26.2.0.93 or newer | Loader 0.19.5 or newer + Fabric API 0.161.0+26.2 or newer | 25 |
 | 1.8.0.2+26.1.2 | 26.1.2 | 26.1.2.121 or newer | Loader 0.19.5 or newer + Fabric API 0.155.3+26.1.2 or newer | 25 |
@@ -48,7 +48,7 @@ One jar per loader: `Ceramics-neoforge-…` or `Ceramics-fabric-…`. Releases: 
 
 - **NeoForge:** put `Ceramics-neoforge-1.8.0.2+26.4.1.jar` into `mods/` of a NeoForge 26.4.0.34-beta (or newer) instance.
 - **Fabric:** put `Ceramics-fabric-1.8.0.2+26.4.1.jar` and [Fabric API](https://modrinth.com/mod/fabric-api)
-  0.170.1+26.4.1 (or newer) into `mods/` of a Fabric Loader 0.20.1 (or newer) instance.
+  0.169.4+26.4 (or newer) into `mods/` of a Fabric Loader 0.20.1 (or newer) instance.
 - **Server:** the same jar on the server **and** on every client.
 - **Nothing else to install.** The original Ceramics needs the library Mantle by SlimeKnights, which has no release
   for new Minecraft versions. This port uses [Kilnwork](https://github.com/Vladeezyy/kilnwork) instead, a library
@@ -130,7 +130,7 @@ same license, with credit to the authors. Please download the mod only from the 
 
 | Версия | Minecraft | NeoForge | Fabric | Java |
 | --- | --- | --- | --- | --- |
-| 1.8.0.2+26.4.1 | 26.4, 26.4.1 | 26.4.0.34-beta или новее | Loader 0.20.1 или новее + Fabric API 0.170.1+26.4.1 или новее | 25 |
+| 1.8.0.2+26.4.1 | 26.4, 26.4.1 | 26.4.0.34-beta или новее | Loader 0.20.1 или новее + Fabric API 0.169.4+26.4 или новее | 25 |
 | 1.8.0.2+26.3 | 26.3 | 26.3.0.83 или новее | Loader 0.19.5 или новее + Fabric API 0.163.0+26.3 или новее | 25 |
 | 1.8.0.2+26.2 | 26.2 | 26.2.0.93 или новее | Loader 0.19.5 или новее + Fabric API 0.161.0+26.2 или новее | 25 |
 | 1.8.0.2+26.1.2 | 26.1.2 | 26.1.2.121 или новее | Loader 0.19.5 или новее + Fabric API 0.155.3+26.1.2 или новее | 25 |
@@ -149,7 +149,7 @@ same license, with credit to the authors. Please download the mod only from the 
 
 - **NeoForge:** положите `Ceramics-neoforge-1.8.0.2+26.4.1.jar` в `mods/` сборки NeoForge 26.4.0.34-beta или новее.
 - **Fabric:** положите `Ceramics-fabric-1.8.0.2+26.4.1.jar` и [Fabric API](https://modrinth.com/mod/fabric-api)
-  0.170.1+26.4.1 или новее в `mods/` сборки Fabric Loader 0.20.1 или новее.
+  0.169.4+26.4 или новее в `mods/` сборки Fabric Loader 0.20.1 или новее.
 - **Сервер:** тот же jar на сервере **и** у каждого клиента.
 - **Больше ничего ставить не нужно.** Оригиналу нужна библиотека Mantle от SlimeKnights, у которой нет версий под
   новые Minecraft. Порт использует вместо неё [Kilnwork](https://github.com/Vladeezyy/kilnwork) — библиотеку из тех
