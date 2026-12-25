@@ -6,6 +6,7 @@ import knightminer.ceramics.items.CrackableBlockItem;
 import knightminer.ceramics.recipe.CeramicsTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -15,7 +16,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -91,7 +91,7 @@ public class CrackableBlockEntityHandler {
 						// if less, try to place a flowing fluid
 					} else if (fluid instanceof FlowingFluid flowing) {
 						int level = Math.max(1, relevantAmount * 8 / FluidStack.BUCKET_VOLUME);
-						world.setBlockAndUpdate(parent.getBlockPos(), flowing.getFlowing(level, false).createLegacyBlock());
+						world.setBlockAndUpdate(parent.getBlockPos(), flowing.getFlowing(level).createLegacyBlock());
 					}
 				}
 			} else {
@@ -177,7 +177,7 @@ public class CrackableBlockEntityHandler {
 				int cracks = handler.getCracks();
 				if (handler.isActive() && cracks > 0) {
 					// play sound
-					world.playSound(player, pos, SoundType.GRAVEL.getPlaceSound(), SoundSource.BLOCKS, 1, 1);
+					world.playSound(player, pos, SoundEvents.GRAVEL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1, 1);
 					if (!world.isClientSide()) {
 						// repair halfway
 						handler.setCracks(Math.max(0, cracks - 3));

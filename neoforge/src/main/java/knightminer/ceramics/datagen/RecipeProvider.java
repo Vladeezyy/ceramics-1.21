@@ -266,7 +266,7 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
     // gauge
     shaped(RecipeCategory.REDSTONE, Registration.TERRACOTTA_GAUGE, 4)
                        .define('b', Items.BRICK)
-                       .define('p', Tags.Items.GLASS_PANES_COLORLESS)
+                       .define('p', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
                        .pattern(" b ")
                        .pattern("bpb")
                        .pattern(" b ")
@@ -274,7 +274,7 @@ public class RecipeProvider extends net.minecraft.data.recipes.RecipeProvider {
                        .save(consumer);
     shaped(RecipeCategory.REDSTONE, Registration.PORCELAIN_GAUGE, 4)
                        .define('b', Registration.PORCELAIN_BRICK)
-                       .define('p', Tags.Items.GLASS_PANES_COLORLESS)
+                       .define('p', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
                        .pattern(" b ")
                        .pattern("bpb")
                        .pattern(" b ")

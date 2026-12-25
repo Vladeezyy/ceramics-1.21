@@ -1,6 +1,5 @@
 package knightminer.ceramics.datagen;
 
-import knightminer.ceramics.Ceramics;
 import knightminer.ceramics.Registration;
 import knightminer.ceramics.recipe.CeramicsTags;
 import net.minecraft.core.HolderLookup.Provider;
@@ -21,12 +20,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class BlockTagProvider extends BlockTagsProvider {
   public BlockTagProvider(PackOutput packOutput, CompletableFuture<Provider> lookupProvider) {
-    super(packOutput, lookupProvider, Ceramics.MOD_ID);
-  }
-
-  @Override
-  public String getName() {
-    return "Ceramics Block Tags";
+    super(packOutput, lookupProvider);
   }
 
   @Override

@@ -88,18 +88,19 @@ public final class ClientScene {
     at(440, mc -> { mc.gui.toastManager().clear(); shot(mc, "buckets"); });
     at(445, ClientScene::clientChecks);
     // creative tab
-    at(450, mc -> mc.gui.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true)));
-    at(455, mc -> {
-      if (mc.gui.screen() instanceof CreativeModeInventoryScreen screen) {
-        try {
-          var select = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", net.minecraft.world.item.CreativeModeTab.class);
-          select.setAccessible(true);
-          select.invoke(screen, net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Ceramics.getResource(Ceramics.MOD_ID)));
-        } catch (ReflectiveOperationException e) {
-          Ceramics.LOG.error("[scene] cannot select the creative tab", e);
-        }
+    at(450, mc -> {
+      // the screen opens on the page of the last selected tab; since 26.4 it selects only tabs of the open page
+      try {
+        var selected = CreativeModeInventoryScreen.class.getDeclaredField("selectedTab");
+        selected.setAccessible(true);
+        selected.set(null, net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Ceramics.getResource(Ceramics.MOD_ID)));
+      } catch (ReflectiveOperationException e) {
+        Ceramics.LOG.error("[scene] cannot select the creative tab", e);
       }
+      mc.gui.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
     });
+    at(478, mc -> check("creative tab shows the mod's items", mc.gui.screen() instanceof CreativeModeInventoryScreen screen
+      && Ceramics.MOD_ID.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(screen.getMenu().slots.get(0).getItem().getItem()).getNamespace())));
     at(480, mc -> shot(mc, "creative_tab"));
     at(485, mc -> mc.gui.setScreen(null));
     // JEI: kiln recipes (hidden by 1.8.0 of the original)

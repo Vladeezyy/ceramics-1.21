@@ -89,7 +89,7 @@ public class FluidClayBucketItem extends BaseClayBucketItem {
 		// ensure we can place a fluid there
 		if (world.mayInteract(player, pos) && player.mayUseItemAt(offset, direction, stack)) {
 			BlockState state = world.getBlockState(pos);
-			BlockPos fluidPos = state.getBlock() instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, fluid) ? pos : offset;
+			BlockPos fluidPos = state.getBlock() instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, fluid.defaultFluidState()) ? pos : offset;
 			if (this.tryPlaceContainedLiquid(player, world, fluidPos, stack, trace)) {
 				onLiquidPlaced(player, fluid, world, stack, fluidPos);
 				if (player instanceof ServerPlayer server) {
@@ -113,7 +113,7 @@ public class FluidClayBucketItem extends BaseClayBucketItem {
 	 */
 	private static void onLiquidPlaced(Player player, Fluid fluid, Level world, ItemStack stack, BlockPos pos) {
 		// TODO: is this bad?
-		Item item = fluid.getBucket();
+		Item item = BuiltInRegistries.ITEM.getValue(fluid.getBucket());
 		if (item instanceof BucketItem bucket) {
 			bucket.checkExtraContent(player, world, stack, pos);
 		}
@@ -129,16 +129,16 @@ public class FluidClayBucketItem extends BaseClayBucketItem {
 		BlockState state = world.getBlockState(pos);
 		Block block = state.getBlock();
 		boolean replaceable = state.canBeReplaced(fluid);
-		if (state.isAir() || replaceable || block instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, fluid)) {
-			if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.is(FluidTags.WATER)) {
+		if (state.isAir() || replaceable || block instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, fluid.defaultFluidState())) {
+			if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.defaultFluidState().is(FluidTags.WATER)) {
 				world.playSound(player, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F + (world.getRandom().nextFloat() - world.getRandom().nextFloat()) * 0.8F);
 
 				for(int l = 0; l < 8; ++l) {
 					world.addParticle(ParticleTypes.LARGE_SMOKE, pos.getX() + Math.random(), pos.getY() + Math.random(), pos.getZ() + Math.random(), 0.0D, 0.0D, 0.0D);
 				}
 				return true;
-			} else if (block instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, fluid)) {
-				if (container.placeLiquid(world, pos, state, flowingFluid.getSource(false))) {
+			} else if (block instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, world, pos, state, fluid.defaultFluidState())) {
+				if (container.placeLiquid(world, pos, state, flowingFluid.getSource())) {
 					playEmptySound(fluid, player, world, pos);
 				}
 				return true;
@@ -171,7 +171,7 @@ public class FluidClayBucketItem extends BaseClayBucketItem {
 	private static void playEmptySound(Fluid fluid, @Nullable Player player, LevelAccessor world, BlockPos pos) {
 		SoundEvent sound = KilnworkPlatform.get().fluidEmptySound(new FluidStack(fluid, FluidStack.BUCKET_VOLUME));
 		if (sound == null) {
-			sound = fluid.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+			sound = fluid.defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
 		}
 		world.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
 	}
@@ -292,6 +292,6 @@ public class FluidClayBucketItem extends BaseClayBucketItem {
 			return false;
 		}
 		// must be a source, have a bucket, and not be hidden
-		return fluid.defaultFluidState().isSource() && fluid.getBucket() != Items.AIR && !fluid.is(CeramicsTags.Fluids.HIDE_IN_BUCKET);
+		return fluid.defaultFluidState().isSource() && BuiltInRegistries.ITEM.getValue(fluid.getBucket()) != Items.AIR && !fluid.defaultFluidState().is(CeramicsTags.Fluids.HIDE_IN_BUCKET);
 	}
 }

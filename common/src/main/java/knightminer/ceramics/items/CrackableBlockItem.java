@@ -42,7 +42,7 @@ public class CrackableBlockItem extends FixedTooltipBlockItem {
 		// block item from a 1.20 world: the world upgrade keeps the old tag as custom data
 		CustomData data = stack.get(DataComponents.CUSTOM_DATA);
 		if (data != null) {
-			return data.copyTag().getInt(CrackableBlockEntityHandler.TAG_CRACKS).map(value -> Mth.clamp(value, 0, 5)).orElse(0);
+			return data.copyTag().getInt(CrackableBlockEntityHandler.TAG_CRACKS).map(value -> Math.clamp(value, 0, 5)).orElse(0);
 		}
 		return 0;
 	}

@@ -7,7 +7,8 @@ import knightminer.ceramics.client.CeramicsClient;
 import knightminer.ceramics.plugin.jei.KilnRecipeSync;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
-import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 
 /**
  * Client entry of Ceramics on Fabric. Since 1.21.11 the cracks are a block state drawn by the block models; the clay
@@ -17,7 +18,7 @@ public class CeramicsFabricClient implements ClientModInitializer {
   @Override
   public void onInitializeClient() {
     CeramicsClient.init();
-    ItemModels.ID_MAPPER.put(ClayBucketItemModelFabric.ID, ClayBucketItemModelFabric.Unbaked.MAP_CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, ClayBucketItemModelFabric.ID, ClayBucketItemModelFabric.Unbaked.MAP_CODEC);
     // the kiln recipes the server sends, for JEI
     ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> KilnRecipeSync.setRecipes(recipes.getAllOfType(Registration.KILN_RECIPE.get())));
     KilnworkFabricClient.register();

@@ -68,7 +68,7 @@ public class EmptyClayBucketItem extends BaseClayBucketItem {
 			BlockState state = world.getBlockState(pos);
 			Block block = state.getBlock();
 			// if blacklisted, do nothing
-			if (block instanceof LiquidBlock liquidBlock && liquidBlock.fluid.is(CeramicsTags.Fluids.BUCKET_BLACKLIST)) {
+			if (block instanceof LiquidBlock liquidBlock && liquidBlock.fluid.defaultFluidState().is(CeramicsTags.Fluids.BUCKET_BLACKLIST)) {
 				return InteractionResult.FAIL;
 			}
 			if (block instanceof BucketPickup pickup) {
@@ -79,7 +79,7 @@ public class EmptyClayBucketItem extends BaseClayBucketItem {
 				}
 				ItemStack newStack;
 				if (pickupStack.getItem() instanceof BucketItem bucket) {
-					ItemStack result = withFluid(bucket.content, isCracked);
+					ItemStack result = withFluid(bucket.getContent(), isCracked);
 					copyExtraComponents(pickupStack, result);
 					newStack = ItemUtils.createFilledResult(stack, player, result);
 				} else if (pickupStack.getItem() instanceof SolidBucketItem bucket) {

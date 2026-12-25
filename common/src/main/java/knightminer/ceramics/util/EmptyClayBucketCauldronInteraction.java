@@ -29,8 +29,9 @@ public abstract class EmptyClayBucketCauldronInteraction<T> implements CauldronI
 	@Nullable
 	protected abstract BlockState getFullCauldron(T contents);
 
-	/** Gets the sound for the given contents */
-	protected abstract SoundEvent getSound(T contents);
+	/** Gets the sound for the given contents, null if silent */
+	@Nullable
+	protected abstract SoundEvent getSound(Level level, T contents);
 
 	@Override
 	public InteractionResult interact(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
@@ -48,7 +49,10 @@ public abstract class EmptyClayBucketCauldronInteraction<T> implements CauldronI
 				// update cauldron
 				level.setBlockAndUpdate(pos, cauldron);
 				// effects
-				level.playSound(null, pos, getSound(contents), SoundSource.BLOCKS, 1.0F, 1.0F);
+				SoundEvent sound = getSound(level, contents);
+				if (sound != null) {
+					level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+				}
 				level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
 			}
 			return InteractionResult.SUCCESS;

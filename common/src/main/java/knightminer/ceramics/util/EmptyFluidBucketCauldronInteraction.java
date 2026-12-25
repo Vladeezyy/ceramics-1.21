@@ -8,6 +8,7 @@ import knightminer.ceramics.recipe.CeramicsTags;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,20 +41,20 @@ public class EmptyFluidBucketCauldronInteraction extends EmptyClayBucketCauldron
 	@Override
 	@Nullable
 	protected BlockState getFullCauldron(Fluid fluid) {
-		if (fluid.is(FluidTags.WATER)) {
+		if (fluid.defaultFluidState().is(FluidTags.WATER)) {
 			return Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3);
 		}
-		if (fluid.is(FluidTags.LAVA)) {
+		if (fluid.defaultFluidState().is(FluidTags.LAVA)) {
 			return Blocks.LAVA_CAULDRON.defaultBlockState();
 		}
-		if (fluid.is(CeramicsTags.Fluids.POWDERED_SNOW)) {
+		if (fluid.defaultFluidState().is(CeramicsTags.Fluids.POWDERED_SNOW)) {
 			return Blocks.POWDER_SNOW_CAULDRON.defaultBlockState();
 		}
 		return null;
 	}
 
 	@Override
-	protected SoundEvent getSound(Fluid contents) {
+	protected SoundEvent getSound(Level level, Fluid contents) {
 		return Objects.requireNonNullElse(KilnworkPlatform.get().fluidEmptySound(new FluidStack(contents, FluidStack.BUCKET_VOLUME)), SoundEvents.BUCKET_EMPTY);
 	}
 }

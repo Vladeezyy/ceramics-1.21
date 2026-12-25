@@ -47,11 +47,11 @@ public class FluidClayBucketWrapper extends FluidBucketWrapper {
 
   @Override
   public boolean isFluidValid(int tank, FluidStack fluid) {
-    return !fluid.getFluid().is(CeramicsTags.Fluids.BUCKET_BLACKLIST);
+    return !fluid.getFluid().defaultFluidState().is(CeramicsTags.Fluids.BUCKET_BLACKLIST);
   }
 
   @Override
   public boolean canFillFluidType(FluidStack fluid) {
-    return !fluid.getFluid().is(CeramicsTags.Fluids.BUCKET_BLACKLIST) && fluid.isComponentsPatchEmpty() && super.canFillFluidType(fluid);
+    return !fluid.getFluid().defaultFluidState().is(CeramicsTags.Fluids.BUCKET_BLACKLIST) && fluid.isComponentsPatchEmpty() && super.canFillFluidType(fluid);
   }
 }

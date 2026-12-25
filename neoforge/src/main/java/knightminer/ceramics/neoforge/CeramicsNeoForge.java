@@ -13,8 +13,6 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import knightminer.ceramics.datagen.RecipeProvider;
 import knightminer.ceramics.recipe.NoNBTIngredient;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -50,14 +48,10 @@ public class CeramicsNeoForge {
 
 	/** Tags, since 1.21.4 the client and server data run as separate events */
 	private void gatherData(GatherDataEvent.Server event) {
-		DataGenerator gen = event.getGenerator();
-		PackOutput packOutput = gen.getPackOutput();
-		CompletableFuture<Provider> lookupProvider = event.getReloadableLookupProvider();
-
-		BlockTagProvider blockTags = new BlockTagProvider(packOutput, lookupProvider);
-		gen.addProvider(true, blockTags);
-		gen.addProvider(true, new ItemTagProvider(packOutput, lookupProvider, blockTags.contentsGetter()));
-		gen.addProvider(true, new FluidTagProvider(packOutput, lookupProvider));
+		CompletableFuture<Provider> lookupProvider = event.registries();
+		BlockTagProvider blockTags = event.addProvider(output -> new BlockTagProvider(output, lookupProvider));
+		event.addProvider(output -> new ItemTagProvider(output, lookupProvider, blockTags.contentsGetter()));
+		event.addProvider(output -> new FluidTagProvider(output, lookupProvider));
 		// the fluid shapes of faucets, channels and cisterns are plain JSON in src/main/resources (were Mantle datagen)
 	}
 }

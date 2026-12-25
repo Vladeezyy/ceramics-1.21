@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.client.NeoForgeRenderTypes;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.client.color.item.FluidContentsTint;
 import net.neoforged.neoforge.client.model.ComposedModelState;
 import net.neoforged.neoforge.client.model.ExtraFaceData;
@@ -70,7 +71,7 @@ public class ClayBucketItemModel implements ItemModel {
   public static final Identifier ID = Identifier.fromNamespaceAndPath("ceramics", "clay_bucket");
   private static final ModelDebugName DEBUG_NAME = () -> "ClayBucketItemModel";
   /** Fluid is slightly inside the cover */
-  private static final Transformation FLUID_TRANSFORM = new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(1, 1, 0.998f), new Quaternionf());
+  private static final Transformation FLUID_TRANSFORM = new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(1, 1, 0.978f), new Quaternionf());
   /** Inner texture is half a pixel back */
   private static final Transformation INNER_TRANSFORM = new Transformation(new Vector3f(0, 0, -0.5f / 16f), new Quaternionf(), new Vector3f(1, 1, 1), new Quaternionf());
 
@@ -123,10 +124,10 @@ public class ClayBucketItemModel implements ItemModel {
     boolean tintFluid = false;
     if (contents instanceof Fluid fluid && fluid != Fluids.EMPTY) {
       contentsMaterial = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState()).stillMaterial();
-      light = fluid.getFluidType().getLightLevel();
+      light = fluid.getLightEmission();
       tintFluid = true;
       // if the fluid is lighter than air, turn the bucket upside down
-      if (fluid.getFluidType().isLighterThanAir()) {
+      if (fluid.defaultFluidState().is(Tags.Fluids.LIGHTER_THAN_AIR)) {
         state = new ComposedModelState(state, new Transformation(null, new Quaternionf(0, 0, 1, 0), null, null));
       }
     } else if (contents instanceof Block block && block != Blocks.AIR) {

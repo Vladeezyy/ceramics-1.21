@@ -22,7 +22,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Plane;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -258,7 +257,7 @@ public class ChannelBlockEntity extends SyncedBlockEntity implements ICrackableB
 			int outputs = countOutputs(state);
 			if(!hasFlown && outputs > 0) {
 				// split the fluid evenly between sides
-				int flowRate = Mth.clamp(tank.getMaxUsable() / outputs, 1, FaucetBlockEntity.MB_PER_TICK);
+				int flowRate = Math.clamp(tank.getMaxUsable() / outputs, 1, FaucetBlockEntity.MB_PER_TICK);
 				// then transfer on each side
 				for(Direction side : Plane.HORIZONTAL) {
 					trySide(side, flowRate);
@@ -376,7 +375,7 @@ public class ChannelBlockEntity extends SyncedBlockEntity implements ICrackableB
 		input.read(TAG_IS_FLOWING, Codec.BYTE_BUFFER).ifPresent(buffer -> {
 			int max = Math.min(5, buffer.remaining());
 			for (int i = 0; i < max; i++) {
-				isFlowing[i] = (byte) Mth.clamp(buffer.get(buffer.position() + i), 0, 2);
+				isFlowing[i] = (byte) Math.clamp(buffer.get(buffer.position() + i), 0, 2);
 			}
 		});
 		// tank

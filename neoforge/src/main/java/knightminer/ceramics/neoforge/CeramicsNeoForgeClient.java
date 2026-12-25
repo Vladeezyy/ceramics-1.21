@@ -4,13 +4,14 @@ import knightminer.ceramics.Ceramics;
 import knightminer.ceramics.client.CeramicsClient;
 import knightminer.ceramics.client.model.ClayBucketItemModel;
 import knightminer.ceramics.plugin.jei.KilnRecipeSync;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
  * Client side of Ceramics on NeoForge. Since 1.21.4 the clay buckets use the item model type ceramics:clay_bucket, and
@@ -32,7 +33,7 @@ public class CeramicsNeoForgeClient {
   }
 
   @SubscribeEvent
-  static void registerItemModels(RegisterItemModelsEvent event) {
-    event.register(ClayBucketItemModel.ID, ClayBucketItemModel.Unbaked.MAP_CODEC);
+  static void registerItemModels(RegisterEvent event) {
+    event.register(ClientRegistries.ITEM_MODEL_TYPE, ClayBucketItemModel.ID, () -> ClayBucketItemModel.Unbaked.MAP_CODEC);
   }
 }

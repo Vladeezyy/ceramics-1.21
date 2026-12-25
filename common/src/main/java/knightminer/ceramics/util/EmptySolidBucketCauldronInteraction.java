@@ -3,6 +3,7 @@ package knightminer.ceramics.util;
 import net.minecraft.world.InteractionResult;
 import knightminer.ceramics.items.SolidClayBucketItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -45,7 +46,10 @@ public class EmptySolidBucketCauldronInteraction extends EmptyClayBucketCauldron
 				// update cauldron
 				level.setBlockAndUpdate(pos, cauldron);
 				// effects
-				level.playSound(null, pos, block.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+				SoundEvent sound = placeSound(level, block);
+				if (sound != null) {
+					level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+				}
 				level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
 			}
 			return InteractionResult.SUCCESS;
@@ -73,11 +77,18 @@ public class EmptySolidBucketCauldronInteraction extends EmptyClayBucketCauldron
 		return null;
 	}
 
+	@Nullable
 	@Override
-	protected SoundEvent getSound(Block contents) {
+	protected SoundEvent getSound(Level level, Block contents) {
 		if (contents == Blocks.POWDER_SNOW) {
-			return SoundEvents.BUCKET_EMPTY_POWDER_SNOW;
+			return SoundEvents.BUCKET_EMPTY_POWDER_SNOW.value();
 		}
-		return contents.defaultBlockState().getSoundType().getPlaceSound();
+		return placeSound(level, contents);
+	}
+
+	/** Since 26.4 the sounds of a block are data, a set without a place sound is silent */
+	@Nullable
+	private static SoundEvent placeSound(Level level, Block block) {
+		return block.defaultBlockState().getSounds(level).placeSound().map(Holder::value).orElse(null);
 	}
 }

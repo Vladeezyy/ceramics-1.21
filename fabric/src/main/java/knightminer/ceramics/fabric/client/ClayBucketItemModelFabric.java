@@ -71,7 +71,7 @@ public class ClayBucketItemModelFabric implements ItemModel {
   private static final Identifier GENERATED = Identifier.withDefaultNamespace("item/generated");
   private static final ModelDebugName DEBUG_NAME = () -> "ClayBucketItemModel";
   /** Fluid is slightly inside the cover */
-  private static final Transformation FLUID_TRANSFORM = new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(1, 1, 0.998f), new Quaternionf());
+  private static final Transformation FLUID_TRANSFORM = new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(1, 1, 0.978f), new Quaternionf());
   /** Inner texture is half a pixel back */
   private static final Transformation INNER_TRANSFORM = new Transformation(new Vector3f(0, 0, -0.5f / 16f), new Quaternionf(), new Vector3f(1, 1, 1), new Quaternionf());
   /** Lighter than air fluids turn the bucket upside down */
@@ -166,7 +166,7 @@ public class ClayBucketItemModelFabric implements ItemModel {
   private static QuadCollection extruded(ModelBaker.Interner interner, Material.Baked material, ModelState state) {
     QuadCollection.Builder builder = new QuadCollection.Builder();
     BakedQuad.MaterialInfo info = interner.materialInfo(BakedQuad.MaterialInfo.of(material, material.sprite().transparency(), 0, null, 0));
-    ItemModelGenerator.bakeExtrudedSprite(builder, interner, state, info);
+    ItemModelGenerator.bakeExtrudedSprite(builder, interner, state, info, 0);
     return builder.build();
   }
 

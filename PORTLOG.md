@@ -150,3 +150,22 @@ Branch `mc/26.3`, Kilnwork `26.3-1.0.0`.
 - Verification: self test 51/51 and client scene on both loaders; release jars on NeoForge 26.3.0.83 and on
   Fabric Loader 0.19.5 with Fabric API 0.163.0+26.3 (`prodtest/serve-fabric.sh`).
 
+## 1.8.0.2+26.4.1: NeoForge and Fabric
+
+Branch `mc/26.4`, Kilnwork `26.4.1-2.0.0`, for 26.4 and 26.4.1 (NeoForge 26.4.0.34-beta or newer).
+- Source and flowing fluid are one `Fluid` (state property): buckets and cauldrons work on fluid states. NeoForge has no
+  `FluidType` anymore: the lava temperature that cracks clay is the data map `neoforge:fluid_temperatures`, bucket
+  sounds come from the fluid (`getPickupSound`).
+- Block sounds are data (`BlockSoundSet`), cauldron and placing sounds are asked from the block state.
+- The kiln screen, the clay bucket item model, renderers and menus are entries of the client registries.
+- Clay bucket model: the vanilla generated item faces moved to 7.51/8.49, the contents are scaled to 0.978 in depth
+  (0.998 before), so that they stay behind the cover.
+- The content of buckets is read with `getContent()`: the field is protected and NeoForge does not open it anymore.
+  `common/accesstransformer.cfg` works in dev runs only and may list only what NeoForge opens itself.
+- Datagen: the generated data is the same as in 26.3.
+- Test: the creative screen selects only tabs of the open page, the scene opens it on the Ceramics tab and checks the
+  first slot.
+
+Verification: self test 51/51 and client scene 9/9 on both loaders (26.4.1), self test 51/51 on 26.4 with
+NeoForge 26.4.0.34-beta and with Fabric; screenshots equal to 26.3; release jars started on real servers with a clean
+log: NeoForge 26.4.1.5-beta, Fabric Loader 0.20.1 with Fabric API 0.170.1+26.4.1.

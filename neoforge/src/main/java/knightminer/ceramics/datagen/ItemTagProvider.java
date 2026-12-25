@@ -1,28 +1,29 @@
 package knightminer.ceramics.datagen;
 
-import net.minecraft.tags.TagKey;
-import knightminer.ceramics.Ceramics;
 import knightminer.ceramics.Registration;
 import knightminer.ceramics.recipe.CeramicsTags;
 import knightminer.ceramics.recipe.CeramicsTags.Blocks;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.tags.TagBuilder;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
-  public ItemTagProvider(PackOutput packOutput, CompletableFuture<Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTags) {
-    super(packOutput, lookupProvider, blockTags, Ceramics.MOD_ID);
-  }
+public class ItemTagProvider extends ItemTagsProvider {
+  private final CompletableFuture<TagsProvider.TagLookup<Block>> blockTags;
+  private final Map<TagKey<Block>, TagKey<Item>> copied = new LinkedHashMap<>();
 
-  @Override
-  public String getName() {
-    return "Ceramics Item Tags";
+  public ItemTagProvider(PackOutput packOutput, CompletableFuture<Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTags) {
+    super(packOutput, lookupProvider);
+    this.blockTags = blockTags;
   }
 
   @Override
@@ -52,6 +53,22 @@ public class ItemTagProvider extends BlockTagCopyingItemTagProvider {
         Registration.FLUID_CLAY_BUCKET.asItem(), Registration.CRACKED_FLUID_CLAY_BUCKET.asItem(),
         Registration.SOLID_CLAY_BUCKET.asItem(), Registration.CRACKED_SOLID_CLAY_BUCKET.asItem(),
         Registration.MILK_CLAY_BUCKET.asItem(), Registration.CRACKED_MILK_CLAY_BUCKET.asItem());
+  }
+
+  /** Gives the item tag the entries of the block tag */
+  private void copy(TagKey<Block> block, TagKey<Item> item) {
+    this.copied.put(block, item);
+  }
+
+  @Override
+  protected CompletableFuture<Provider> createContentsProvider() {
+    return super.createContentsProvider().thenCombine(this.blockTags, (registries, lookup) -> {
+      this.copied.forEach((block, item) -> {
+        TagBuilder builder = this.getOrCreateRawBuilder(item);
+        lookup.apply(block).orElseThrow(() -> new IllegalStateException("Missing block tag " + block.location())).build().forEach(builder::add);
+      });
+      return registries;
+    });
   }
 
   /** Appender taking the items themselves */

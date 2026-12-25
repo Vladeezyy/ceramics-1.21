@@ -1,5 +1,7 @@
 package knightminer.ceramics;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+
 import knightminer.ceramics.recipe.CeramicsTags;
 import dev.vladeezyy.kilnwork.platform.KilnworkPlatform;
 import dev.vladeezyy.kilnwork.platform.LoaderHooks;
@@ -71,7 +73,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -163,7 +164,7 @@ public class Registration {
     .build();
 
   /* Building blocks */
-  public static final Registrar.Entry<Block, Block> UNFIRED_PORCELAIN_BLOCK = BLOCKS.register("unfired_porcelain_block", Block::new, () -> Block.Properties.of().mapColor(MapColor.CLAY).strength(0.6F).sound(SoundType.GRAVEL), DEFAULT_BLOCK_ITEM);
+  public static final Registrar.Entry<Block, Block> UNFIRED_PORCELAIN_BLOCK = BLOCKS.register("unfired_porcelain_block", Block::new, () -> Block.Properties.of().mapColor(MapColor.CLAY).strength(0.6F).sound(BlockSoundSets.GRAVEL), DEFAULT_BLOCK_ITEM);
 
   // porcelain
   public static final EnumObject<DyeColor, Block> PORCELAIN_BLOCK = registerEnum(DyeColor.values(), "porcelain", (color, props) -> new Block(props), color -> Block.Properties.ofFullCopy(TERRACOTTA.get(color)), DEFAULT_BLOCK_ITEM);
@@ -245,7 +246,7 @@ public class Registration {
   public static final Registrar.Entry<Block, FaucetBlock> CLAY_FAUCET, UNFIRED_FAUCET;
   public static final Registrar.Entry<Block, ChannelBlock> CLAY_CHANNEL, UNFIRED_CHANNEL;
   static {
-    Supplier<BlockBehaviour.Properties> CLAY_PROPERTIES = () -> BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).strength(0.6F).sound(SoundType.GRAVEL).noOcclusion();
+    Supplier<BlockBehaviour.Properties> CLAY_PROPERTIES = () -> BlockBehaviour.Properties.of().mapColor(MapColor.CLAY).strength(0.6F).sound(BlockSoundSets.GRAVEL).noOcclusion();
     CLAY_CISTERN = BLOCKS.register("clay_cistern", CisternBlock::new, CLAY_PROPERTIES, DEFAULT_BLOCK_ITEM);
     UNFIRED_CISTERN = BLOCKS.register("unfired_cistern", CisternBlock::new, CLAY_PROPERTIES, DEFAULT_BLOCK_ITEM);
     CLAY_FAUCET = BLOCKS.register("clay_faucet", FaucetBlock::new, CLAY_PROPERTIES, DEFAULT_BLOCK_ITEM);

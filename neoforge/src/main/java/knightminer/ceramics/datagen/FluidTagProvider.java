@@ -1,7 +1,6 @@
 package knightminer.ceramics.datagen;
 
 import dev.vladeezyy.kilnwork.tag.KilnworkTags;
-import knightminer.ceramics.Ceramics;
 import knightminer.ceramics.recipe.CeramicsTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -14,12 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class FluidTagProvider extends FluidTagsProvider {
 	public FluidTagProvider(PackOutput packOutput, CompletableFuture<Provider> lookupProvider) {
-		super(packOutput, lookupProvider, Ceramics.MOD_ID);
-	}
-
-	@Override
-	public String getName() {
-		return "Ceramics Fluid Tags";
+		super(packOutput, lookupProvider);
 	}
 
 	@Override

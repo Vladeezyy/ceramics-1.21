@@ -183,10 +183,10 @@ public abstract class BaseClayBucketItem extends Item {
     if (CeramicsTags.tagsLoaded()) {
       // if the temperature is hot, ensure its not tagged cool
       if (hotTemperature) {
-        return !fluid.is(CeramicsTags.Fluids.COOL_FLUIDS);
+        return !fluid.defaultFluidState().is(CeramicsTags.Fluids.COOL_FLUIDS);
       }
       // if the temperature is cool but tagged hot, it cracks
-      return fluid.is(CeramicsTags.Fluids.HOT_FLUIDS);
+      return fluid.defaultFluidState().is(CeramicsTags.Fluids.HOT_FLUIDS);
     }
 
     // no tags, stuck with only temperature
@@ -207,7 +207,7 @@ public abstract class BaseClayBucketItem extends Item {
       return withMilk(isCracked);
     }
     // TODO: can this be softcoded?
-    if (fluid.is(CeramicsTags.Fluids.POWDERED_SNOW)) {
+    if (fluid.defaultFluidState().is(CeramicsTags.Fluids.POWDERED_SNOW)) {
       return withBlock(Blocks.POWDER_SNOW, isCracked);
     }
     // return
@@ -234,7 +234,7 @@ public abstract class BaseClayBucketItem extends Item {
    * @return  True if the fluid is milk
    */
   protected static boolean isMilk(Fluid fluid) {
-    return fluid.is(MILK);
+    return fluid.defaultFluidState().is(MILK);
   }
 
   /**

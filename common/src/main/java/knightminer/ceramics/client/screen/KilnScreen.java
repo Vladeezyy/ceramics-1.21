@@ -1,9 +1,10 @@
 package knightminer.ceramics.client.screen;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import knightminer.ceramics.menu.KilnMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -29,16 +30,16 @@ public class KilnScreen extends AbstractContainerScreen<KilnMenu> {
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTick);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     int x = this.leftPos;
     int y = this.topPos;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, FURNACE_GUI_TEXTURES, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    graphics.blit(GuiPipeline.TEXTURED, FURNACE_GUI_TEXTURES, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
     if (this.menu.isLit()) {
       int lit = Mth.ceil(this.menu.getLitProgress() * 13.0F) + 1;
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - lit, x + 56, y + 36 + 14 - lit, 14, lit);
+      graphics.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - lit, x + 56, y + 36 + 14 - lit, 14, lit);
     }
     int burn = Mth.ceil(this.menu.getBurnProgress() * 24.0F);
-    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0, x + 79, y + 34, burn, 16);
+    graphics.blitSprite(GuiPipeline.TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0, x + 79, y + 34, burn, 16);
   }
 }

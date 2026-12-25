@@ -300,7 +300,7 @@ public class SelfTest {
     check("cracked cistern drops keep the cracks", () -> {
       BlockState state = level.getBlockState(at(0, 0, 4));
       BlockEntity be = level.getBlockEntity(at(0, 0, 4));
-      List<ItemStack> drops = Block.getDrops(state, level, at(0, 0, 4), be);
+      List<ItemStack> drops = Block.getDrops(state, level, at(0, 0, 4), be, null, ItemStack.EMPTY);
       return drops.size() == 1 && CrackableBlockItem.getCracks(drops.get(0)) == 1;
     });
     // save and load keeps the fluid and cracks
