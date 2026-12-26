@@ -29,6 +29,7 @@ from Minecraft 1.20.1 (Forge) to **NeoForge and Fabric 1.21.1**, with all of its
 
 | Version | Minecraft | NeoForge | Fabric | Java |
 | --- | --- | --- | --- | --- |
+| 1.8.0.2+26.4.1 | 26.4, 26.4.1 | 26.4.0.34-beta or newer | Loader 0.20.1 or newer + Fabric API 0.169.4+26.4 or newer | 25 |
 | 1.8.0.2+26.3 | 26.3 | 26.3.0.83 or newer | Loader 0.19.5 or newer + Fabric API 0.163.0+26.3 or newer | 25 |
 | 1.8.0.2+26.2 | 26.2 | 26.2.0.93 or newer | Loader 0.19.5 or newer + Fabric API 0.161.0+26.2 or newer | 25 |
 | 1.8.0.2+26.1.2 | 26.1.2 | 26.1.2.121 or newer | Loader 0.19.5 or newer + Fabric API 0.155.3+26.1.2 or newer | 25 |
@@ -129,6 +130,7 @@ same license, with credit to the authors. Please download the mod only from the 
 
 | Версия | Minecraft | NeoForge | Fabric | Java |
 | --- | --- | --- | --- | --- |
+| 1.8.0.2+26.4.1 | 26.4, 26.4.1 | 26.4.0.34-beta или новее | Loader 0.20.1 или новее + Fabric API 0.169.4+26.4 или новее | 25 |
 | 1.8.0.2+26.3 | 26.3 | 26.3.0.83 или новее | Loader 0.19.5 или новее + Fabric API 0.163.0+26.3 или новее | 25 |
 | 1.8.0.2+26.2 | 26.2 | 26.2.0.93 или новее | Loader 0.19.5 или новее + Fabric API 0.161.0+26.2 или новее | 25 |
 | 1.8.0.2+26.1.2 | 26.1.2 | 26.1.2.121 или новее | Loader 0.19.5 или новее + Fabric API 0.155.3+26.1.2 или новее | 25 |
