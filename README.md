@@ -4,6 +4,11 @@
 
 **Clay buckets, cisterns, faucets, channels, kilns and porcelain — now on Minecraft 26.1.2, for NeoForge and Fabric.**
 
+<p align="center">
+  <a href="https://discord.gg/FPCQumm8kn"><img src="docs/discord.png" alt="Chat with us on Discord" height="56"></a>
+  <a href="https://github.com/Vladeezyy/ceramics-1.21/issues"><img src="docs/report-a-bug.png" alt="Report a bug" height="56"></a>
+</p>
+
 [![Minecraft 26.1.2](https://img.shields.io/badge/Minecraft-26.1.2-3c8527)](https://www.minecraft.net)
 [![NeoForge 26.1.2.121+](https://img.shields.io/badge/NeoForge-26.1.2.121%2B-e0682b)](https://neoforged.net)
 [![Fabric Loader 0.19.5+](https://img.shields.io/badge/Fabric-0.19.5%2B-dbd0b4)](https://fabricmc.net)
